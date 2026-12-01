@@ -6,9 +6,10 @@ intent: info
 audience: WG21
 reply-to:
   - "Mungo Gill <mungo.gill@me.com>"
-  - "Vinnie Falco <vinnie.falco@gmail.com>"
   - "Ville Voutilainen <ville.voutilainen@gmail.com>"
   - "Nina Dinka Ranns <dinka.ranns@gmail.com>"
+  - "Harry Bott <haroldjbott@gmail.com>"
+  - "Vinnie Falco <vinnie.falco@gmail.com>"
 ---
 
 ## Abstract
@@ -177,6 +178,22 @@ Libraries build on one another where their authors share one way to wait for I/O
 
 ---
 
+## Acknowledgements
+
+Vinnie Falco proposed the thesis of this paper and compiled the package-registry data used in Appendix A.
+
+---
+
+## Disclosure
+
+- Mungo Gill works at the C++ Alliance, which sponsors Boost libraries including Boost.Beast, a library built on Boost.Asio, and develops the Capy and Corosio libraries for coroutine-based networking.
+- Mungo Gill co-authored P4003R3, "A Minimal Coroutine Execution Model",<sup>[65]</sup> which proposes a coroutine execution model for C++.
+- This paper was prepared with the assistance of generative tools, which were used for research and translation. Each quotation translated from Chinese, Japanese or Russian is followed by its original text. The author(s) is(are) responsible for the content.
+
+---
+
+\newpage
+
 ## Appendix A: Package Registry Counts
 
 These counts are given for reference only. Registries count different units, so figures in different rows are not comparable, and growth in a count does not show what caused it. Each figure was checked against its source in November 2026. The last column of Table A1 applies one measure to every registry: the average number added per year between the two counts.
@@ -211,9 +228,11 @@ The crates.io dataset also gives the number of crates created in each year (Tabl
 
 *Table A2: Crates created on crates.io in each year, from the [shinaoka/rust_crate_count](https://raw.githubusercontent.com/shinaoka/rust_crate_count/main/output/crates_io_yearly_crate_counts.csv) dataset, which is derived from the crates.io database dump.*
 
-For PyPI, Bommarito and Bommarito count 13,352 new packages in 2014, 17,355 in 2015 and 21,849 in 2016.<sup>[65]</sup> C and C++ libraries are more often obtained from operating-system distributions than from C++ registries. The 2022 study of GitHub repositories found 3,380 libraries in seven C and C++ registries combined,<sup>[49]</sup> and the index of C and C++ third-party library repositories in the 2026 *Journal of Software* paper has 26,870 entries from Debian against 1,561 from vcpkg.<sup>[52]</sup>
+For PyPI, Bommarito and Bommarito count 13,352 new packages in 2014, 17,355 in 2015 and 21,849 in 2016.<sup>[66]</sup> C and C++ libraries are more often obtained from operating-system distributions than from C++ registries. The 2022 study of GitHub repositories found 3,380 libraries in seven C and C++ registries combined,<sup>[49]</sup> and the index of C and C++ third-party library repositories in the 2026 *Journal of Software* paper has 26,870 entries from Debian against 1,561 from vcpkg.<sup>[52]</sup>
 
 ---
+
+\newpage
 
 ## Appendix B: Survey Data
 
@@ -231,11 +250,13 @@ Table B1 gives results from the Standard C++ Foundation's annual developer surve
 
 *Table B1: Standard C++ Foundation developer surveys, 2020 to 2026. Between 1,021 and 1,869 people answered each question. In 2026 the library question added answers including Git submodules (33.3 per cent) and CMake FetchContent (29.5 per cent), both of which also bring library source into the build.*
 
-The 2025 and 2026 surveys include an AI-generated summary of answers to an open question about what respondents would change in C++. Both put package management first: "Standardized Package Management and Build System" in 2025<sup>[66]</sup> and "Standard package/dependency management, simpler build integration" in 2026.<sup>[67]</sup>
+The 2025 and 2026 surveys include an AI-generated summary of answers to an open question about what respondents would change in C++. Both put package management first: "Standardized Package Management and Build System" in 2025<sup>[67]</sup> and "Standard package/dependency management, simpler build integration" in 2026.<sup>[68]</sup>
 
 JetBrains surveyed 1,800 C++ developers in 22 countries for its 2025 report. Of them, 36 per cent manage libraries with a system package manager and 35 per cent include source code directly, against 11 per cent for vcpkg and 6 per cent for Conan.<sup>[64]</sup> Of the respondents, 26 per cent were students and 27 per cent were in mainland China, and JetBrains notes that its results may be skewed towards users of its products.
 
 ---
+
+\newpage
 
 ## Appendix C: C++ Asynchronous Types and Runtimes
 
@@ -270,23 +291,7 @@ Table C1 lists asynchronous types and runtimes used by C++ libraries, with the l
 
 ---
 
-## Acknowledgements
-
-Vinnie Falco proposed the thesis of this paper and compiled the package-registry data used in Appendix A.
-
 \newpage
-
----
-
-## Disclosure
-
-- Mungo Gill works at the C++ Alliance, which sponsors Boost libraries including Boost.Beast, a library built on Boost.Asio, and develops the Capy and Corosio libraries for coroutine-based networking.
-- Mungo Gill co-authored P4003R3, "A Minimal Coroutine Execution Model",<sup>[68]</sup> which proposes a coroutine execution model for C++.
-- This paper was prepared with the assistance of generative tools, which were used for research and translation. Each quotation translated from Chinese, Japanese or Russian is followed by its original text. The author(s) is(are) responsible for the content.
-
-\newpage
-
----
 
 ## References
 
@@ -418,10 +423,10 @@ Vinnie Falco proposed the thesis of this paper and compiled the package-registry
 
 [64] [JetBrains](https://lp.jetbrains.com/the-state-of-cpp-2025/) - "The State of C++ 2025" (JetBrains, 2025).
 
-[65] [arXiv](https://arxiv.org/abs/1907.11073) - "An Empirical Analysis of the Python Package Index (PyPI)" (Ethan Bommarito, Michael Bommarito, 2019).
+[65] [P4003R3](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4003r3.pdf) - "A Minimal Coroutine Execution Model" (Vinnie Falco, Steve Gerbino, Mungo Gill, 2026).
 
-[66] [Standard C++ Foundation](https://isocpp.org/files/papers/CppDevSurvey-2025-summary.pdf) - "2025 Annual C++ Developer Survey 'Lite'" (Standard C++ Foundation, 2025).
+[66] [arXiv](https://arxiv.org/abs/1907.11073) - "An Empirical Analysis of the Python Package Index (PyPI)" (Ethan Bommarito, Michael Bommarito, 2019).
 
-[67] [Standard C++ Foundation](https://isocpp.org/files/papers/CppDevSurvey-2026-summary.pdf) - "2026 Annual C++ Developer Survey 'Lite'" (Standard C++ Foundation, 2026).
+[67] [Standard C++ Foundation](https://isocpp.org/files/papers/CppDevSurvey-2025-summary.pdf) - "2025 Annual C++ Developer Survey 'Lite'" (Standard C++ Foundation, 2025).
 
-[68] [P4003R3](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p4003r3.pdf) - "A Minimal Coroutine Execution Model" (Vinnie Falco, Steve Gerbino, Mungo Gill, 2026).
+[68] [Standard C++ Foundation](https://isocpp.org/files/papers/CppDevSurvey-2026-summary.pdf) - "2026 Annual C++ Developer Survey 'Lite'" (Standard C++ Foundation, 2026).
