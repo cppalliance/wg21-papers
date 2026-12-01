@@ -36,10 +36,12 @@ A program that sends a question to a large language model needs at least an even
 flowchart TB
     subgraph rust [Rust: one tower, many projects]
         rmcp["rmcp (MCP SDK)"] --> reqwest
-        rmcp --> tokio
+        %% Invisible link only places axum level with reqwest.
+        rmcp ~~~ axum
         axum --> hyper
         reqwest --> hyper
         hyper --> tokio
+        rmcp -.-> tokio
     end
     subgraph cpp [C++: separate stacks]
         beast["Beast, MySQL, Redis"] --> asio["Boost.Asio"]
@@ -54,7 +56,7 @@ flowchart TB
     tokio ~~~ brpc
 ```
 
-*Figure 1: Part of the Rust stack beneath the official MCP SDK, beside four C++ stacks that do not share an async type. An arrow points from a library to a library it is built on. Rust dependencies are from crates.io on 30 November 2026; sources for the C++ stacks are in Appendix C.*
+*Figure 1: Part of the Rust stack beneath the official MCP SDK, beside four C++ stacks that do not share an async type. An arrow points from a library to a library it is built on. The dotted arrow is rmcp's direct dependency on tokio. Rust dependencies are from crates.io on 30 November 2026; sources for the C++ stacks are in Appendix C.*
 
 This paper calls such a stack a tower of abstraction. A tower is tall when people who have never met can each add a layer to it. The paper argues that three agreements make this possible:
 
